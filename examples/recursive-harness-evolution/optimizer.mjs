@@ -106,8 +106,8 @@ export function optimize({records,baseline,train,holdout,adapters,budget,iterati
  const holdoutBaseline=benchmark(original,docs,holdout,adapters,budget);
  const holdoutCandidate=benchmark(champion,docs,holdout,adapters,budget);
  const reasons=regressionGate(holdoutBaseline,holdoutCandidate);
- const recommended=best.score>initial.score+1e-12&&holdoutCandidate.score>holdoutBaseline.score+1e-12&&!reasons.length;
- return {schemaVersion:1,seed,budget,baseline:original,candidate:champion,diff:{added:champion.filter(id=>!original.includes(id)),removed:original.filter(id=>!champion.includes(id))},training:{baseline:initial,candidate:best},holdout:{baseline:holdoutBaseline,candidate:holdoutCandidate},initialDiagnostics:diagnostics(initial,train),history,operatorStats:stats,regressions:reasons,recommended,approvalRequired:true};
+ const gatePassed=best.score>initial.score+1e-12&&holdoutCandidate.score>holdoutBaseline.score+1e-12&&!reasons.length;
+ return {schemaVersion:1,seed,budget,baseline:original,candidate:champion,diff:{added:champion.filter(id=>!original.includes(id)),removed:original.filter(id=>!champion.includes(id))},training:{baseline:initial,candidate:best},holdout:{baseline:holdoutBaseline,candidate:holdoutCandidate},initialDiagnostics:diagnostics(initial,train),history,operatorStats:stats,regressions:reasons,gatePassed,approvalRequired:true};
 }
 
 export function fixture(){
